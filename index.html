@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hafiz Portfolio</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--primary:#22d3ee;
+--purple:#a855f7;
+--secondary:#3b82f6;
+--bg:#050816;
+}
+
+body{
+font-family:Inter,sans-serif;
+background:var(--bg);
+color:white;
+overflow-x:hidden;
+}
+
+/* ===== BACKGROUND ORBS ===== */
+.orb{
+position:fixed;
+width:350px;
+height:350px;
+border-radius:50%;
+filter:blur(100px);
+opacity:.25;
+z-index:-3;
+animation:floatOrb 12s ease-in-out infinite;
+}
+
+.orb1{background:var(--primary);top:10%;left:10%}
+.orb2{background:var(--purple);bottom:10%;right:10%;animation-delay:3s}
+.orb3{background:var(--secondary);top:60%;left:60%;animation-delay:6s}
+
+@keyframes floatOrb{
+0%,100%{transform:translate(0,0) scale(1)}
+50%{transform:translate(-40px,-30px) scale(1.1)}
+}
+
+/* ===== PARTICLES ===== */
+.particle{
+position:fixed;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+opacity:.2;
+animation:rise linear infinite;
+z-index:-2;
+}
+
+@keyframes rise{
+from{transform:translateY(100vh);opacity:0}
+to{transform:translateY(-10vh);opacity:1}
+}
+
+/* ===== NAV ===== */
+nav{
+position:fixed;
+top:0;
+width:100%;
+z-index:999;
+display:flex;
+justify-content:space-between;
+padding:18px 8%;
+background:rgba(5,8,22,.6);
+backdrop-filter:blur(20px);
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+font-weight:900;
+font-size:24px;
+background:linear-gradient(90deg,var(--primary),var(--purple));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* ===== HERO ===== */
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:120px 20px;
+perspective:1000px;
+}
+
+.hero-content{
+transform-style:preserve-3d;
+transition:transform .2s ease;
+}
+
+.title{
+font-size:3rem;
+font-weight:900;
+background:linear-gradient(90deg,var(--primary),var(--purple));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* ===== PROFILE ===== */
+.profile{
+width:160px;
+height:160px;
+margin:auto;
+border-radius:50%;
+overflow:hidden;
+border:3px solid rgba(255,255,255,.2);
+box-shadow:0 0 40px rgba(34,211,238,.3);
+}
+
+.profile img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+padding:12px 22px;
+border-radius:12px;
+display:inline-flex;
+gap:8px;
+align-items:center;
+font-weight:600;
+transition:.3s;
+}
+
+.btn-primary{
+background:linear-gradient(90deg,var(--primary),var(--secondary));
+color:black;
+}
+
+.btn-primary:hover{transform:translateY(-5px)}
+
+.btn-outline{
+border:1px solid rgba(255,255,255,.2);
+}
+
+.btn-outline:hover{
+background:white;
+color:black;
+}
+
+/* ===== CARD ===== */
+.card{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+padding:25px;
+border-radius:18px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:rgba(34,211,238,.4);
+}
+
+/* ===== TESTIMONI ===== */
+.testimoni-img{
+width:70px;
+height:70px;
+border-radius:50%;
+margin:auto;
+margin-bottom:10px;
+border:2px solid rgba(255,255,255,.2);
+}
+
+/* ===== SKILL ICON ===== */
+.skill-icon{
+font-size:45px;
+background:linear-gradient(90deg,var(--primary),var(--purple));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* ===== FADE ===== */
+.fade{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ORBS -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- PARTICLES -->
+<script>
+for(let i=0;i<50;i++){
+let p=document.createElement("div");
+p.className="particle";
+p.style.left=Math.random()*100+"%";
+p.style.animationDuration=(5+Math.random()*10)+"s";
+document.body.appendChild(p);
+}
+</script>
+
+<!-- NAV -->
+<nav>
+<div class="logo">Hafiz.dev</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content" id="hero">
+
+<div class="profile mb-6">
+<img src="ok.jpg" alt="profil">
+</div>
+
+<h1 class="title" id="typing"></h1>
+<p class="text-gray-300 mt-3">Front-End Developer • UI Designer</p>
+
+<div class="mt-6 flex gap-3 justify-center flex-wrap">
+<a class="btn btn-primary" href="https://wa.me/6282169919002">
+<i class="ri-whatsapp-line"></i> WhatsApp
+</a>
+
+<a class="btn btn-outline" href="https://instagram.com/hafizramadhan999999" target="_blank">
+<i class="ri-instagram-line"></i> Instagram 
+</a>
+</div>
+
+</a>
+</div>
+</section>
+
+<!-- PROJECT -->
+<section class="text-center py-20">
+<h2 class="text-3xl font-bold mb-10 fade">Project Saya</h2>
+
+<div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto px-5">
+
+<!-- PROJECT 1 -->
+<div class="card fade">
+<img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d"
+="rounded-lg mb-4">
+<h3 class="text-xl font-bold">Website Portfolio</h3>
+<p class="text-gray-400 mt-2">
+Website modern dengan animasi interaktif dan desain clean.
+</p>
+</div>
+
+<!-- PROJECT 2 -->
+<div class="card fade">
+<img src="lapu 2.png"rounded-lg mb-4">
+<h3 class="text-xl font-bold">Landing Page Game</h3>
+<p class="text-gray-400 mt-2">
+1 vs 1
+</p>
+</div>
+
+<!-- PROJECT 3 -->
+<div class="card fade">
+<img src="lapu.jpg"rounded-lg mb-4">
+<h3 class="text-xl font-bold">Dashboard Admin</h3>
+<p class="text-gray-400 mt-2">
+inpo by one
+</p>
+</div>
+
+</div>
+</section>
+<!-- SKILLS -->
+<section class="text-center py-20">
+<h2 class="text-3xl font-bold mb-10 fade">Skills</h2>
+
+<div class="grid md:grid-cols-4 gap-5 max-w-5xl mx-auto px-5">
+
+<div class="card fade"><i class="ri-html5-fill skill-icon"></i><h3>HTML</h3></div>
+<div class="card fade"><i class="ri-css3-fill skill-icon"></i><h3>CSS</h3></div>
+<div class="card fade"><i class="ri-javascript-fill skill-icon"></i><h3>JavaScript</h3></div>
+<div class="card fade"><i class="ri-tailwind-css-fill skill-icon"></i><h3>Tailwind</h3></div>
+
+</div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="text-center py-20">
+<h2 class="text-3xl font-bold mb-10 fade">Testimoni</h2>
+
+<div class="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto px-5">
+
+<div class="card fade">
+<img class="testimoni-img" src="https://i.pravatar.cc/100?img=1">
+<p>"Keren banget websitenya!"</p>
+<h4 class="mt-2 text-cyan-400">- Panjul</h4>
+</div>
+
+<div class="card fade">
+<img class="testimoni-img" src="https://i.pravatar.cc/100?img=2">
+<p>"Desain modern & clean"</p>
+<h4 class="mt-2 text-cyan-400">- Da boy</h4>
+</div>
+
+<div class="card fade">
+<img class="testimoni-img" src="https://i.pravatar.cc/100?img=3">
+<p>"Sangat profesional"</p>
+<h4 class="mt-2 text-cyan-400">- dakrai</h4>
+</div>
+
+<div class="card">
+<img src="Adakah.jpeg" alt="profil">
+<p>pinjam dulu 100 🗿</p>
+<h1>Canda</h1>
+</div>
+
+</div>
+</section>
+
+<!-- SCRIPT -->
+<script>
+
+/* FADE */
+const obs=new IntersectionObserver(e=>{
+e.forEach(en=>{
+if(en.isIntersecting) en.target.classList.add("show")
+})
+},{threshold:.2})
+
+document.querySelectorAll(".fade").forEach(el=>obs.observe(el))
+
+/* TYPING */
+const txt=["Hafiz Trio Ramadhan","Front-End Developer","UI Designer"]
+let i=0,j=0,del=false
+
+function type(){
+let el=document.getElementById("typing")
+let cur=txt[i]
+
+el.textContent=cur.substring(0,j)
+
+if(!del && j++===cur.length){del=true;setTimeout(type,1000);return}
+if(del && j--===0){del=false;i=(i+1)%txt.length}
+
+setTimeout(type,del?60:100)
+}
+type()
+
+/* ===== PARALLAX 3D MOUSE ===== */
+const hero=document.getElementById("hero");
+
+document.addEventListener("mousemove",(e)=>{
+let x=(window.innerWidth/2 - e.clientX)/25;
+let y=(window.innerHeight/2 - e.clientY)/25;
+
+hero.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`;
+});
+
+</script>
+
+</body>
+</html>
